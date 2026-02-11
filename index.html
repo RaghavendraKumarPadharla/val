@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlock My Heart</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+}
+
+html, body, .app-root {
+  height: 100%;
+  width: 100%;
+}
+
+.app-root {
+  overflow: auto;
+  position: relative;
+}
+
+/* Animated gradient background */
+.bg-romance {
+  background: linear-gradient(45deg, #0f0515, #1a0a1e, #2d0a2e, #1a0a1e, #0f0515);
+  animation: gradientShift 16s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background: linear-gradient(45deg, #0f0515, #1a0a1e, #2d0a2e, #1a0a1e, #0f0515); }
+  25% { background: linear-gradient(90deg, #1a0a1e, #2d0a2e, #3d1a3e, #2d0a2e, #1a0a1e); }
+  50% { background: linear-gradient(135deg, #2d0a2e, #3d1a3e, #2d0a2e, #1a0a1e, #0f0515); }
+  75% { background: linear-gradient(180deg, #1a0a1e, #2d0a2e, #1a0a1e, #0f0515, #1a0a1e); }
+  100% { background: linear-gradient(45deg, #0f0515, #1a0a1e, #2d0a2e, #1a0a1e, #0f0515); }
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: fixed;
+  color: rgba(255, 100, 130, 0.15);
+  pointer-events: none;
+  animation: floatUp linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100%) rotate(0deg) scale(0.5); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-120%) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+/* Door scene */
+.door-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.door-frame {
+  width: 220px;
+  height: 340px;
+  background: linear-gradient(180deg, #3d1a1a 0%, #2a0f0f 100%);
+  border: 8px solid #8b5e3c;
+  border-radius: 120px 120px 0 0;
+  position: relative;
+  box-shadow: 0 0 60px rgba(255, 80, 120, 0.3), inset 0 0 40px rgba(0,0,0,0.5);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.door-frame:hover {
+  box-shadow: 0 0 80px rgba(255, 80, 120, 0.5), inset 0 0 40px rgba(0,0,0,0.5);
+  transform: scale(1.02);
+}
+
+.door-panel {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, #5c2a2a 0%, #3d1515 100%);
+  border-radius: 112px 112px 0 0;
+  transform-origin: left center;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.door-panel.open {
+  transform: perspective(800px) rotateY(-105deg);
+}
+
+.door-knob {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle at 35% 35%, #ffd700, #b8860b);
+  border-radius: 50%;
+  position: absolute;
+  right: 25px;
+  top: 55%;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.door-heart {
+  position: absolute;
+  top: 30%;
+  font-size: 40px;
+  animation: doorHeartPulse 1.5s ease infinite;
+}
+
+@keyframes doorHeartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.door-inside {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, #ff6b8a33, #ff3d6633);
+  border-radius: 112px 112px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.door-inside-glow {
+  font-size: 50px;
+  animation: insideGlow 2s ease infinite;
+}
+
+@keyframes insideGlow {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.door-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 30px;
+  text-shadow: 0 0 30px rgba(255, 100, 150, 0.5);
+  animation: titlePulse 3s ease infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.open-btn {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 30px;
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+  transition: all 0.3s ease;
+  animation: btnGlow 2s ease infinite;
+  position: relative;
+  z-index: 5;
+}
+
+.open-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 50px rgba(255, 77, 109, 0.6);
+}
+
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(255, 77, 109, 0.4); }
+  50% { box-shadow: 0 0 50px rgba(255, 77, 109, 0.7); }
+}
+
+/* Scenes transitions */
+.scene {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  overflow: auto;
+}
+
+.scene.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+.scene.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1);
+}
+
+/* Welcome scene */
+.welcome-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 30px;
+  text-align: center;
+}
+
+.welcome-message-box {
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.15), rgba(200, 50, 100, 0.1));
+  border: 2px solid rgba(255, 100, 150, 0.3);
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 500px;
+  margin-bottom: 30px;
+  animation: welcomeSlide 0.8s ease;
+}
+
+@keyframes welcomeSlide {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.welcome-message-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+.begin-puzzle-btn {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+  transition: all 0.3s ease;
+  animation: btnGlow 2s ease infinite;
+}
+
+.begin-puzzle-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 50px rgba(255, 77, 109, 0.6);
+}
+
+/* Puzzle scene */
+.puzzle-scene {
+  display: flex;
+  align-items: flex-start;
+  padding: 20px;
+  height: 100%;
+  overflow: auto;
+}
+
+.puzzle-left-sidebar {
+  flex-shrink: 0;
+  width: 300px;
+  margin-right: 20px;
+}
+
+.sidebar-instructions {
+  background: linear-gradient(135deg, #ff6b8a, #ff4d6d, #c9184a);
+  border: 6px solid #ffff00;
+  border-radius: 28px;
+  padding: 32px 24px;
+  color: #ffffff !important;
+  font-size: 1.15rem !important;
+  font-weight: 900 !important;
+  line-height: 1.8;
+  text-align: left;
+  box-shadow: 0 0 80px rgba(255, 20, 147, 0.8), 0 0 50px rgba(255, 255, 0, 0.5);
+  position: sticky;
+  top: 20px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.sidebar-instructions strong {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  display: block;
+  margin-bottom: 16px;
+  font-size: 1.35rem !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
+}
+
+.puzzle-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.level-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.level-btn {
+  padding: 8px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.level-btn:hover, .level-btn:focus {
+  border-color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.15);
+}
+
+.level-btn.active {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+}
+
+.level-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.level-btn.disabled:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: transparent;
+}
+
+.puzzle-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.puzzle-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.selections-display {
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.gift-grid {
+  display: grid;
+  gap: 12px;
+  max-width: 600px;
+  width: 100%;
+  justify-items: center;
+  margin-bottom: 20px;
+}
+
+.gift-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.gift-grid.cols-5-wide { grid-template-columns: repeat(5, 1fr); }
+
+.gift-box {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #4a1942, #2d1b4e);
+  border: 2px solid rgba(255, 100, 150, 0.25);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.gift-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent);
+  border-radius: 12px;
+}
+
+.gift-box:hover:not(.revealed):not(.selected) {
+  border-color: rgba(255, 100, 150, 0.6);
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255, 80, 120, 0.3);
+}
+
+.gift-box.selected {
+  border-color: #ff4d6d;
+  background: linear-gradient(135deg, #6b1d5e, #3d1b5e);
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+  transform: scale(1.05);
+}
+
+.gift-box.revealed {
+  cursor: default;
+  animation: revealPop 0.5s ease;
+}
+
+.gift-box.revealed.is-heart {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  border-color: #ff6b8a;
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.6);
+}
+
+.gift-box.revealed.is-empty {
+  background: linear-gradient(135deg, #2a1a3e, #1a0a2e);
+  border-color: rgba(100, 80, 120, 0.3);
+  opacity: 0.7;
+}
+
+.gift-box.shake {
+  animation: boxShake 0.5s ease;
+}
+
+@keyframes revealPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes boxShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px) rotate(-1deg); }
+  80% { transform: translateX(4px) rotate(1deg); }
+}
+
+.gift-box .sparkle {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Heart message tooltips */
+.heart-message {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  animation: msgFadeIn 0.5s ease 0.3s forwards;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+@keyframes msgFadeIn {
+  to { opacity: 1; }
+}
+
+/* Result messages */
+.result-msg {
+  text-align: center;
+  padding: 15px;
+  border-radius: 16px;
+  margin-top: 10px;
+  animation: resultSlide 0.5s ease;
+  max-width: 400px;
+}
+
+@keyframes resultSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-msg.fail {
+  background: rgba(100, 50, 80, 0.3);
+  border: 1px solid rgba(255, 100, 130, 0.2);
+  color: #ffffff;
+}
+
+.result-msg.success {
+  background: rgba(255, 77, 109, 0.15);
+  border: 1px solid rgba(255, 100, 130, 0.3);
+  color: #ffffff;
+}
+
+.retry-btn, .continue-btn {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.3);
+}
+
+.retry-btn:hover, .continue-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 77, 109, 0.5);
+}
+
+/* Win scene */
+.win-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 30px;
+  text-align: center;
+}
+
+.win-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 20px;
+  animation: winTitleAnim 1s ease;
+  text-shadow: 0 0 30px rgba(255, 100, 150, 0.5);
+}
+
+@keyframes winTitleAnim {
+  from { opacity: 0; transform: scale(0.5) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.heart-messages-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+  max-width: 380px;
+}
+
+.reveal-card {
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.15), rgba(200, 50, 100, 0.1));
+  border: 1px solid rgba(255, 100, 150, 0.25);
+  border-radius: 16px;
+  padding: 16px 20px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0;
+  animation: cardReveal 0.6s ease forwards;
+}
+
+.reveal-card:nth-child(1) { animation-delay: 0.3s; }
+.reveal-card:nth-child(2) { animation-delay: 0.8s; }
+.reveal-card:nth-child(3) { animation-delay: 1.3s; }
+.reveal-card:nth-child(4) { animation-delay: 1.8s; }
+.reveal-card:nth-child(5) { animation-delay: 2.3s; }
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Secret ending */
+.secret-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 30px;
+  text-align: center;
+}
+
+.secret-box {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  margin-bottom: 20px;
+  animation: secretBoxPulse 2s ease infinite;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+  position: relative;
+}
+
+@keyframes secretBoxPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); }
+  50% { transform: scale(1.05) rotate(2deg); box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); }
+}
+
+.secret-question {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffd700;
+  margin-bottom: 25px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.secret-btns {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  border: none;
+  padding: 14px 36px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(255, 77, 109, 0.4);
+}
+
+.yes-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+}
+
+.always-yes-btn {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #1a0a1e;
+  border: none;
+  padding: 14px 36px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+.always-yes-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+}
+
+/* Finale scene */
+.finale-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 30px;
+  text-align: center;
+}
+
+.finale-heart {
+  font-size: 80px;
+  animation: finaleHeartBeat 1s ease infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes finaleHeartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+.finale-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ffd700;
+  margin-bottom: 15px;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+  animation: finaleTitle 1s ease;
+}
+
+@keyframes finaleTitle {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.finale-message {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  max-width: 400px;
+  line-height: 1.6;
+  opacity: 0;
+  animation: finaleMsgIn 1s ease 0.5s forwards;
+}
+
+@keyframes finaleMsgIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Confetti */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110%) rotate(720deg); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.firework-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: fireworkBurst 1.2s ease-out forwards;
+}
+
+@keyframes fireworkBurst {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .puzzle-scene {
+    flex-direction: column;
+  }
+  .puzzle-left-sidebar {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+  .sidebar-instructions {
+    position: relative;
+    top: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .gift-box {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+  }
+  .gift-grid { gap: 8px; }
+  .door-frame { width: 170px; height: 270px; }
+  .door-title { font-size: 1.5rem; }
+  .puzzle-title { font-size: 1.3rem; }
+  .win-title { font-size: 1.7rem; }
+  .heart-message { font-size: 0.6rem; }
+  .welcome-message-text { font-size: 1.2rem; }
+  .sidebar-instructions { font-size: 1rem !important; }
+  .sidebar-instructions strong { font-size: 1.1rem !important; }
+}
+</style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-root bg-romance" id="appRoot"><!-- Floating hearts background -->
+   <div id="floatingHearts"></div><!-- Scene 1: Door -->
+   <div id="doorScene" class="scene visible door-scene">
+    <h1 class="door-title" id="doorTitleText">A Special Surprise Awaits...</h1>
+    <div class="door-frame" id="doorFrame" role="button" tabindex="0" aria-label="Open the door">
+     <div class="door-inside"><span class="door-inside-glow">✨</span>
+     </div>
+     <div class="door-panel" id="doorPanel"><span class="door-heart">❤️</span>
+      <div class="door-knob"></div>
+     </div>
+    </div><button class="open-btn" id="openDoorBtn">🔑 Open the Door</button>
+   </div><!-- Scene 1.5: Welcome Message -->
+   <div id="welcomeScene" class="scene hidden welcome-scene">
+    <div class="welcome-message-box">
+     <p class="welcome-message-text" id="welcomeMessageText">Welcome, my dear Priyanka, for your Valentine's Day. Let's go for a small task to reach my heart. 😄</p>
+    </div><button class="begin-puzzle-btn" id="beginPuzzleBtn">Begin the Challenge 💝</button>
+   </div><!-- Scene 2: Puzzle -->
+   <div id="puzzleScene" class="scene hidden puzzle-scene">
+    <div class="puzzle-left-sidebar">
+     <div class="sidebar-instructions" id="sidebarInstructions"></div>
+    </div>
+    <div class="puzzle-content">
+     <header>
+      <h1 class="puzzle-title">Find the Hidden Hearts 💝</h1>
+      <p class="puzzle-subtitle" id="puzzleSubtitle">Select 3 boxes that hold the hearts!</p>
+     </header>
+     <nav class="level-bar" aria-label="Difficulty levels"><button class="level-btn active" data-level="1" id="lvl1">Level 1 (10 boxes)</button> <button class="level-btn disabled" data-level="2" id="lvl2">Level 2 (15 boxes)</button> <button class="level-btn disabled" data-level="3" id="lvl3">Level 3 (20 boxes)</button>
+     </nav>
+     <main>
+      <p class="selections-display" id="selectionsDisplay">Selected: 0 / 3</p>
+      <div class="gift-grid cols-5" id="giftGrid"></div>
+      <div id="resultArea"></div>
+     </main>
+    </div>
+   </div><!-- Scene 3: Win -->
+   <div id="winScene" class="scene hidden win-scene">
+    <main>
+     <h1 class="win-title" id="winTitleText">Happy Valentine's Day, My Dear ❤️</h1>
+     <div class="heart-messages-reveal" id="heartMessagesReveal"></div><button class="continue-btn" id="continueToSecret">🔐 A Secret Awaits...</button>
+    </main>
+   </div><!-- Scene 4: Secret ending -->
+   <div id="secretScene" class="scene hidden secret-scene">
+    <main>
+     <div class="secret-box">
+      🔒
+     </div>
+     <h2 class="secret-question">Will you be my forever Valentine?</h2>
+     <div class="secret-btns"><button class="yes-btn" id="yesBtn">YES 💖</button> <button class="always-yes-btn" id="alwaysYesBtn">Always YES 😄</button>
+     </div>
+    </main>
+   </div><!-- Scene 5: Finale -->
+   <div id="finaleScene" class="scene hidden finale-scene">
+    <main>
+     <div class="finale-heart">
+      💖
+     </div>
+     <h1 class="finale-title" id="finaleTitleText">Forever Yours</h1>
+     <p class="finale-message" id="finaleMessageText">You are my whole world. Every day with you is Valentine's Day. 💖</p>
+    </main>
+   </div>
+  </div>
+  <script>
+(function() {
+  // Default config
+  const defaultConfig = {
+    door_title: 'A Special Surprise Awaits...',
+    welcome_message: 'Welcome, my dear Priyanka, for your Valentine\'s Day. Let\'s go for a small task to reach my heart. 😄',
+    heart_msg_1: 'You are my favorite person ❤️',
+    heart_msg_2: 'You make my world beautiful 🌸',
+    heart_msg_3: 'Forever with you 💍',
+    heart_msg_4: 'My heart beats for you 💓',
+    heart_msg_5: 'You are my forever love 💕',
+    win_message: 'Happy Valentine\'s Day, My Dear ❤️',
+    final_message: 'You are my whole world. Every day with you is Valentine\'s Day. 💖',
+    background_color: '#1a0a1e',
+    surface_color: '#4a1942',
+    text_color: '#ffffff',
+    primary_action_color: '#ff4d6d',
+    secondary_action_color: '#ffd700',
+    font_family: 'Playfair Display',
+    font_size: 16
+  };
+
+  // Game state
+  let currentLevel = 1;
+  let completedLevels = new Set();
+  let boxes = [];
+  let selectedIndices = [];
+  let gamePhase = 'selecting'; // selecting | revealed
+  let heartPositions = null;
+  const LEVELS = { 1: { boxes: 10, hearts: 3 }, 2: { boxes: 15, hearts: 4 }, 3: { boxes: 20, hearts: 5 } };
+  const levelHeartPositions = {};
+
+  const levelInstructions = {
+    1: '🌟 <strong>Level 1: love ❤️</strong><br>Find 3 hidden hearts among 10 gifts. A gentle start to reach my heart! 💝',
+    2: '🌟 <strong>Level 2: Trust 💕</strong><br>Find 4 hidden hearts among 15 gifts. Show me your determination! 💕',
+    3: '🔥 <strong>Level 3: Understanding ❤️->💕->💖</strong><br>Find 5 hidden hearts among 20 gifts. Only true love can find them all! 💖'
+  };
+
+  // Create floating hearts
+  function createFloatingHearts() {
+    const container = document.getElementById('floatingHearts');
+    const heartChars = ['❤️', '💕', '💗', '💖', '🩷', '♥'];
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (16 + Math.random() * 30) + 'px';
+      heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+      heart.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(heart);
+    }
+  }
+
+  // Scene transitions
+  function showScene(sceneId) {
+    document.querySelectorAll('.scene').forEach(s => {
+      s.classList.remove('visible');
+      s.classList.add('hidden');
+    });
+    const target = document.getElementById(sceneId);
+    setTimeout(() => {
+      target.classList.remove('hidden');
+      target.classList.add('visible');
+    }, 100);
+  }
+
+  // Door logic
+  function openDoor() {
+    const panel = document.getElementById('doorPanel');
+    if (panel.classList.contains('open')) return;
+    panel.classList.add('open');
+    setTimeout(() => showScene('welcomeScene'), 1800);
+  }
+
+  document.getElementById('openDoorBtn').addEventListener('click', openDoor);
+  document.getElementById('doorFrame').addEventListener('click', openDoor);
+  document.getElementById('doorFrame').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoor(); }
+  });
+
+  // Welcome to puzzle transition
+  document.getElementById('beginPuzzleBtn').addEventListener('click', () => {
+    showScene('puzzleScene');
+    initPuzzle();
+  });
+
+  // Update level button states
+  function updateLevelButtons() {
+    document.querySelectorAll('.level-btn').forEach(btn => {
+      const level = parseInt(btn.dataset.level);
+      btn.classList.remove('active', 'disabled');
+      
+      if (level === currentLevel) {
+        btn.classList.add('active');
+      } else if (level === 1 || completedLevels.has(level - 1)) {
+        // Level is accessible
+      } else {
+        // Level is locked
+        btn.classList.add('disabled');
+      }
+    });
+  }
+
+  // Puzzle logic
+  function initPuzzle() {
+    const total = LEVELS[currentLevel].boxes;
+    const heartsNeeded = LEVELS[currentLevel].hearts;
+    boxes = [];
+    selectedIndices = [];
+    gamePhase = 'selecting';
+
+    // Only generate heart positions once per level
+    if (!levelHeartPositions[currentLevel]) {
+      const positions = new Set();
+      while (positions.size < heartsNeeded) {
+        positions.add(Math.floor(Math.random() * total));
+      }
+      levelHeartPositions[currentLevel] = positions;
+    }
+    heartPositions = levelHeartPositions[currentLevel];
+
+    const funnyMessages = ['Oops 😜', 'Nope! 🙈', 'Try again! 😅', 'Not here! 🤭', 'Hehe 😂', 'So close! 🫣', 'Keep going! 💫'];
+    const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+    const allHeartMessages = [
+      config.heart_msg_1 || defaultConfig.heart_msg_1,
+      config.heart_msg_2 || defaultConfig.heart_msg_2,
+      config.heart_msg_3 || defaultConfig.heart_msg_3,
+      config.heart_msg_4 || defaultConfig.heart_msg_4,
+      config.heart_msg_5 || defaultConfig.heart_msg_5
+    ];
+    const heartMessages = allHeartMessages.slice(0, heartsNeeded);
+
+    let heartIdx = 0;
+    for (let i = 0; i < total; i++) {
+      if (heartPositions.has(i)) {
+        boxes.push({ type: 'heart', message: heartMessages[heartIdx++] });
+      } else {
+        boxes.push({ type: 'empty', message: funnyMessages[Math.floor(Math.random() * funnyMessages.length)] });
+      }
+    }
+
+    // Update instructions
+    document.getElementById('sidebarInstructions').innerHTML = levelInstructions[currentLevel];
+    document.getElementById('puzzleSubtitle').textContent = `Select ${heartsNeeded} boxes that hold the hearts!`;
+
+    renderGrid();
+    updateSelectionsDisplay();
+    document.getElementById('resultArea').innerHTML = '';
+    updateLevelButtons();
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('giftGrid');
+    grid.innerHTML = '';
+    const total = boxes.length;
+
+    grid.className = 'gift-grid';
+    if (total <= 10) grid.classList.add('cols-5');
+    else grid.classList.add('cols-5-wide');
+
+    boxes.forEach((box, i) => {
+      const el = document.createElement('div');
+      el.className = 'gift-box';
+      el.dataset.index = i;
+      el.textContent = '🎁';
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', `Gift box ${i + 1}`);
+      el.addEventListener('click', () => handleBoxClick(i));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleBoxClick(i); }
+      });
+      grid.appendChild(el);
+    });
+  }
+
+  function handleBoxClick(index) {
+    if (gamePhase !== 'selecting') return;
+
+    const el = document.querySelector(`[data-index="${index}"]`);
+    const heartsNeeded = LEVELS[currentLevel].hearts;
+
+    if (!el || el.classList.contains('selected')) {
+      // Deselect
+      if (el && el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        el.textContent = '🎁';
+        selectedIndices = selectedIndices.filter(i => i !== index);
+        updateSelectionsDisplay();
+      }
+      return;
+    }
+
+    if (selectedIndices.length >= heartsNeeded) return;
+
+    selectedIndices.push(index);
+    el.classList.add('selected');
+    el.textContent = '✨';
+    updateSelectionsDisplay();
+
+    if (selectedIndices.length === heartsNeeded) {
+      setTimeout(revealBoxes, 600);
+    }
+  }
+
+  function updateSelectionsDisplay() {
+    const heartsNeeded = LEVELS[currentLevel].hearts;
+    document.getElementById('selectionsDisplay').textContent = `Selected: ${selectedIndices.length} / ${heartsNeeded}`;
+  }
+
+  function revealBoxes() {
+    gamePhase = 'revealed';
+
+    // Reveal all selected boxes
+    selectedIndices.forEach((idx, i) => {
+      setTimeout(() => {
+        const el = document.querySelector(`[data-index="${idx}"]`);
+        const box = boxes[idx];
+        el.classList.remove('selected');
+        el.classList.add('revealed');
+
+        if (box.type === 'heart') {
+          el.classList.add('is-heart');
+          el.textContent = '❤️';
+          const msg = document.createElement('div');
+          msg.className = 'heart-message';
+          msg.textContent = box.message;
+          el.style.overflow = 'visible';
+          el.appendChild(msg);
+          addSparkles(el);
+        } else {
+          el.classList.add('is-empty');
+          el.textContent = box.message;
+          el.style.fontSize = '12px';
+        }
+      }, i * 300);
+    });
+
+    // Check result after animations
+    setTimeout(() => {
+      const allHearts = selectedIndices.every(idx => boxes[idx].type === 'heart');
+      const resultArea = document.getElementById('resultArea');
+      const heartsNeeded = LEVELS[currentLevel].hearts;
+
+      if (allHearts) {
+        // WIN!
+        completedLevels.add(currentLevel);
+
+        if (currentLevel < 3) {
+          // Auto-advance to next level after 2 seconds
+          resultArea.innerHTML = `
+            <div class="result-msg success">
+              <p style="font-size:1.3rem; margin-bottom:8px;">🎉 You found all ${heartsNeeded} hearts! 🎉</p>
+              <p style="font-size:0.9rem;">Moving to Level ${currentLevel + 1}...</p>
+            </div>
+          `;
+          launchConfetti();
+          setTimeout(() => {
+            currentLevel++;
+            initPuzzle();
+          }, 2000);
+        } else {
+          // Level 3 complete - show final win scene
+          resultArea.innerHTML = `
+            <div class="result-msg success">
+              <p style="font-size:1.3rem; margin-bottom:8px;">🎉 You found all ${heartsNeeded} hearts! 🎉</p>
+              <button class="continue-btn" onclick="goToWinScene()">See Your Surprise ❤️</button>
+            </div>
+          `;
+          launchConfetti();
+        }
+      } else {
+        // Shake wrong boxes
+        selectedIndices.forEach(idx => {
+          if (boxes[idx].type !== 'heart') {
+            const el = document.querySelector(`[data-index="${idx}"]`);
+            el.classList.add('shake');
+          }
+        });
+
+        resultArea.innerHTML = `
+          <div class="result-msg fail">
+            <p style="font-size:1.1rem; margin-bottom:8px;">Not all hearts found 💔 Try again!</p>
+            <button class="retry-btn" onclick="retryPuzzle()">🔄 Try Again</button>
+          </div>
+        `;
+      }
+    }, 1200);
+  }
+
+  function addSparkles(el) {
+    for (let i = 0; i < 6; i++) {
+      const sparkle = document.createElement('span');
+      sparkle.className = 'sparkle';
+      sparkle.textContent = '✨';
+      sparkle.style.position = 'absolute';
+      sparkle.style.fontSize = '12px';
+      sparkle.style.left = (Math.random() * 60 + 5) + 'px';
+      sparkle.style.top = (Math.random() * 60 + 5) + 'px';
+      sparkle.style.animation = `revealPop 0.5s ease ${i * 0.1}s`;
+      el.appendChild(sparkle);
+    }
+  }
+
+  window.retryPuzzle = function() {
+    initPuzzle();
+  };
+
+  window.goToWinScene = function() {
+    showScene('winScene');
+    renderWinMessages();
+  };
+
+  function renderWinMessages() {
+    const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+    const msgs = [
+      config.heart_msg_1 || defaultConfig.heart_msg_1,
+      config.heart_msg_2 || defaultConfig.heart_msg_2,
+      config.heart_msg_3 || defaultConfig.heart_msg_3,
+      config.heart_msg_4 || defaultConfig.heart_msg_4,
+      config.heart_msg_5 || defaultConfig.heart_msg_5
+    ];
+    const container = document.getElementById('heartMessagesReveal');
+    container.innerHTML = '';
+    msgs.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'reveal-card';
+      card.textContent = m;
+      container.appendChild(card);
+    });
+  }
+
+  // Level buttons
+  document.querySelectorAll('.level-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const level = parseInt(btn.dataset.level);
+      
+      // Check if level is accessible
+      if (btn.classList.contains('disabled')) {
+        return; // Can't click disabled buttons
+      }
+
+      if (gamePhase === 'revealed' && level !== currentLevel) {
+        return; // Can't change levels during revealed phase
+      }
+
+      currentLevel = level;
+      initPuzzle();
+    });
+  });
+
+  // Secret scene
+  document.getElementById('continueToSecret').addEventListener('click', () => {
+    showScene('secretScene');
+  });
+
+  // Yes buttons
+  document.getElementById('yesBtn').addEventListener('click', goToFinale);
+  document.getElementById('alwaysYesBtn').addEventListener('click', goToFinale);
+
+  function goToFinale() {
+    showScene('finaleScene');
+    launchFireworks();
+    launchConfetti();
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const colors = ['#ff4d6d', '#ffd700', '#ff8fab', '#ffb3c6', '#c9184a', '#ff6b8a', '#ffffff'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        confetti.style.width = (6 + Math.random() * 8) + 'px';
+        confetti.style.height = (6 + Math.random() * 8) + 'px';
+        confetti.style.animation = `confettiFall ${2 + Math.random() * 2}s linear forwards`;
+        document.getElementById('appRoot').appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }, i * 30);
+    }
+  }
+
+  // Fireworks
+  function launchFireworks() {
+    for (let f = 0; f < 5; f++) {
+      setTimeout(() => {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        const cx = 20 + Math.random() * 60;
+        const cy = 10 + Math.random() * 50;
+        fw.style.left = cx + '%';
+        fw.style.top = cy + '%';
+
+        const colors = ['#ff4d6d', '#ffd700', '#ff8fab', '#ffffff', '#c9184a'];
+        const particleCount = 20;
+        for (let p = 0; p < particleCount; p++) {
+          const particle = document.createElement('div');
+          particle.className = 'firework-particle';
+          const angle = (p / particleCount) * Math.PI * 2;
+          const dist = 40 + Math.random() * 60;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist;
+          particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          particle.style.setProperty('--dx', dx + 'px');
+          particle.style.setProperty('--dy', dy + 'px');
+          particle.style.animation = 'none';
+          particle.animate([
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 }
+          ], { duration: 1200, easing: 'ease-out', fill: 'forwards' });
+          fw.appendChild(particle);
+        }
+
+        document.getElementById('appRoot').appendChild(fw);
+        setTimeout(() => fw.remove(), 1500);
+      }, f * 600);
+    }
+  }
+
+  // Apply config to all visual elements
+  function applyConfig(config) {
+    const c = { ...defaultConfig, ...config };
+    const font = c.font_family || defaultConfig.font_family;
+    const baseSize = c.font_size || defaultConfig.font_size;
+    const baseFontStack = 'Quicksand, sans-serif';
+    const headingStack = `${font}, Playfair Display, serif`;
+
+    // Text content
+    document.getElementById('doorTitleText').textContent = c.door_title || defaultConfig.door_title;
+    document.getElementById('welcomeMessageText').textContent = c.welcome_message || defaultConfig.welcome_message;
+    document.getElementById('winTitleText').textContent = c.win_message || defaultConfig.win_message;
+    document.getElementById('finaleMessageText').textContent = c.final_message || defaultConfig.final_message;
+
+    // Colors
+    const bg = c.background_color || defaultConfig.background_color;
+    const surface = c.surface_color || defaultConfig.surface_color;
+    const text = c.text_color || defaultConfig.text_color;
+    const primary = c.primary_action_color || defaultConfig.primary_action_color;
+    const secondary = c.secondary_action_color || defaultConfig.secondary_action_color;
+
+    const root = document.getElementById('appRoot');
+    root.style.background = `linear-gradient(135deg, ${bg} 0%, ${surface} 50%, ${bg} 100%)`;
+    root.style.backgroundSize = '400% 400%';
+
+    // Text colors
+    document.querySelectorAll('.door-title, .puzzle-title, .win-title').forEach(el => {
+      el.style.color = text;
+      el.style.fontFamily = headingStack;
+    });
+
+    document.querySelectorAll('.puzzle-subtitle, .selections-display').forEach(el => {
+      el.style.color = text;
+      el.style.opacity = '0.7';
+    });
+
+    // Welcome message styling
+    document.querySelectorAll('.welcome-message-text').forEach(el => {
+      el.style.color = text;
+      el.style.fontFamily = headingStack;
+      el.style.fontSize = `${baseSize * 1.5}px`;
+    });
+
+    // Buttons
+    document.querySelectorAll('.open-btn, .retry-btn, .continue-btn, .yes-btn, .begin-puzzle-btn').forEach(el => {
+      el.style.background = `linear-gradient(135deg, ${primary}, ${adjustColor(primary, -30)})`;
+      el.style.fontFamily = baseFontStack;
+      el.style.fontSize = `${baseSize * 0.95}px`;
+    });
+
+    document.querySelectorAll('.always-yes-btn').forEach(el => {
+      el.style.background = `linear-gradient(135deg, ${secondary}, ${adjustColor(secondary, -30)})`;
+      el.style.fontFamily = baseFontStack;
+    });
+
+    document.querySelectorAll('.level-btn.active').forEach(el => {
+      el.style.background = `linear-gradient(135deg, ${primary}, ${adjustColor(primary, -30)})`;
+    });
+
+    // Font sizes
+    document.querySelectorAll('.door-title').forEach(el => el.style.fontSize = `${baseSize * 2}px`);
+    document.querySelectorAll('.puzzle-title').forEach(el => el.style.fontSize = `${baseSize * 1.5}px`);
+    document.querySelectorAll('.win-title').forEach(el => el.style.fontSize = `${baseSize * 2}px`);
+    document.querySelectorAll('.finale-title').forEach(el => {
+      el.style.fontSize = `${baseSize * 2}px`;
+      el.style.color = secondary;
+      el.style.fontFamily = headingStack;
+    });
+    document.querySelectorAll('.finale-message').forEach(el => {
+      el.style.fontSize = `${baseSize * 1.1}px`;
+      el.style.color = text;
+      el.style.fontFamily = baseFontStack;
+    });
+    document.querySelectorAll('.secret-question').forEach(el => {
+      el.style.fontSize = `${baseSize * 1.5}px`;
+      el.style.color = secondary;
+      el.style.fontFamily = headingStack;
+    });
+    document.querySelectorAll('.puzzle-subtitle').forEach(el => el.style.fontSize = `${baseSize * 0.85}px`);
+    document.querySelectorAll('.selections-display').forEach(el => el.style.fontSize = `${baseSize * 0.9}px`);
+
+    // Reveal cards
+    document.querySelectorAll('.reveal-card').forEach(el => {
+      el.style.color = text;
+      el.style.fontFamily = baseFontStack;
+      el.style.fontSize = `${baseSize}px`;
+    });
+  }
+
+  function adjustColor(hex, amount) {
+    hex = hex.replace('#', '');
+    const r = Math.max(0, Math.min(255, parseInt(hex.substring(0, 2), 16) + amount));
+    const g = Math.max(0, Math.min(255, parseInt(hex.substring(2, 4), 16) + amount));
+    const b = Math.max(0, Math.min(255, parseInt(hex.substring(4, 6), 16) + amount));
+    return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+  }
+
+  // Element SDK init
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig: defaultConfig,
+      onConfigChange: async (config) => {
+        applyConfig(config);
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['door_title', config.door_title || defaultConfig.door_title],
+        ['welcome_message', config.welcome_message || defaultConfig.welcome_message],
+        ['heart_msg_1', config.heart_msg_1 || defaultConfig.heart_msg_1],
+        ['heart_msg_2', config.heart_msg_2 || defaultConfig.heart_msg_2],
+        ['heart_msg_3', config.heart_msg_3 || defaultConfig.heart_msg_3],
+        ['heart_msg_4', config.heart_msg_4 || defaultConfig.heart_msg_4],
+        ['heart_msg_5', config.heart_msg_5 || defaultConfig.heart_msg_5],
+        ['win_message', config.win_message || defaultConfig.win_message],
+        ['final_message', config.final_message || defaultConfig.final_message]
+      ])
+    });
+  }
+
+  // Init
+  createFloatingHearts();
+  applyConfig(defaultConfig);
+  updateLevelButtons();
+})();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc352b7d5c340bd',t:'MTc3MDgwNzQyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
